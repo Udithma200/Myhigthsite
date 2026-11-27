@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090912"><title>UDITH STORE | Gaming Marketplace</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">U</span><span><b>UDITH STORE</b><small>PREMIUM GAMING MARKET</small></span></a>
+  <nav><a href="#rare">Rare IDs</a><a href="#likes">FF Likes</a><a href="#glory">Guild Glory</a><a href="#contact">Contact</a></nav>
+  <button class="btn small outline" id="admin-open">Admin</button>
+</header>
+<main>
+<section class="hero">
+  <div class="hero-copy"><span class="eyebrow">WELCOME TO UDITH STORE</span><h1>Your Gaming<br><em>Marketplace.</em></h1>
+  <p>Rare Free Fire IDs, profile likes and Guild Glory packages — all in one place.</p>
+  <a class="btn" href="#rare">Explore Store <span>↗</span></a></div>
+  <div class="hero-art"><div class="orb"></div><div class="hero-u">U</div><div class="hero-caption">PLAY • COLLECT • LEVEL UP</div></div>
+</section>
+<section class="stats"><div><b id="stat-ids">0</b><span>Available IDs</span></div><div><b id="stat-likes">0</b><span>Likes Packages</span></div><div><b id="stat-glory">0</b><span>Glory Packages</span></div></section>
+<section class="section" id="rare"><div class="section-head"><div><span class="eyebrow">COLLECTION</span><h2>Rare IDs</h2><p>Find a UID that stands out.</p></div><span class="pill">UID COLLECTION</span></div>
+  <div class="toolbar"><input id="id-search" placeholder="Search UID..." aria-label="Search UID"><select id="id-sort"><option value="default">Sort: Default</option><option value="low">Price: Low to high</option><option value="high">Price: High to low</option></select><select id="id-status"><option value="available">Available only</option><option value="all">All IDs</option></select></div>
+  <div id="ids-list" class="id-list"><div class="empty">Loading IDs…</div></div>
+</section>
+<section class="section" id="likes"><div class="section-head"><div><span class="eyebrow">PROFILE BOOST</span><h2>FF Likes</h2><p>Choose a package and send an order.</p></div><span class="pill">LIKES SERVICE</span></div><div id="likes-list" class="package-grid"></div></section>
+<section class="section" id="glory"><div class="section-head"><div><span class="eyebrow">GUILD SERVICES</span><h2>Guild Glory</h2><p>Choose the package that suits your guild.</p></div><span class="pill">GLORY PACKAGES</span></div><div id="glory-list" class="package-grid"></div></section>
+<section class="contact" id="contact"><div><span class="eyebrow">NEED HELP?</span><h2>Let's get your order started.</h2><p>Contact UDITH STORE on WhatsApp for availability and order details.</p></div><div id="contact-buttons" class="contact-buttons"></div></section>
+</main>
+<footer><a class="brand" href="#"><span class="brand-mark">U</span><span><b>UDITH STORE</b><small>PREMIUM GAMING MARKET</small></span></a><span>© <span id="year"></span> UDITH STORE. All rights reserved.</span></footer>
+
+<div class="modal hidden" id="admin-modal"><div class="modal-card admin-card"><button class="close" data-close>×</button>
+  <div id="login-view"><span class="eyebrow">PRIVATE AREA</span><h2>Admin Login</h2><p class="muted">Sign in to manage your store.</p><form id="login-form"><label>Admin password<input type="password" id="admin-password" required autocomplete="current-password"></label><button class="btn full">Login to Admin</button><p class="error" id="login-error"></p></form></div>
+  <div id="dashboard-view" class="hidden">
+    <div class="admin-title"><div><span class="eyebrow">STORE CONTROL</span><h2>Admin Panel</h2></div><button class="btn small outline" id="logout">Logout</button></div>
+    <div class="tabs"><button class="tab active" data-tab="ids">Rare IDs</button><button class="tab" data-tab="likes">Likes</button><button class="tab" data-tab="glory">Glory</button><button class="tab" data-tab="site">Website</button><button class="tab" data-tab="orders">Orders</button></div>
+    <div class="tab-panel" id="tab-ids">
+      <h3>Bulk import IDs</h3><p class="muted">One per line: UID, price. CSV or pasted text is supported.</p><textarea id="bulk-ids" rows="5" placeholder="17777717771, 14000&#10;17111111114, 3500"></textarea><button class="btn" id="bulk-import">Import IDs</button>
+      <div class="admin-form"><h3>Add / Edit ID</h3><input type="hidden" id="edit-id-key"><label>UID<input id="uid-input" placeholder="Free Fire UID"></label><label>Price (Rs.)<input id="uid-price" type="number" min="0" placeholder="3500"></label><label>Status<select id="uid-status"><option value="available">Available</option><option value="sold">Sold</option></select></label><button class="btn" id="save-id">Save ID</button></div>
+      <div id="admin-ids" class="admin-list"></div>
+    </div>
+    <div class="tab-panel hidden" id="tab-likes"><div class="admin-form"><h3>Add / Edit Likes Package</h3><input type="hidden" id="like-key"><label>Package name<input id="like-name" placeholder="1,000 Likes"></label><label>Likes quantity<input id="like-qty" type="number" min="0"></label><label>Price (Rs.)<input id="like-price" type="number" min="0"></label><label>Status<select id="like-status"><option value="true">Visible</option><option value="false">Hidden</option></select></label><button class="btn" id="save-like">Save package</button></div><div id="admin-likes" class="admin-list"></div></div>
+    <div class="tab-panel hidden" id="tab-glory"><div class="admin-form"><h3>Add / Edit Glory Package</h3><input type="hidden" id="glory-key"><label>Package name<input id="glory-name" placeholder="BOT 04"></label><label>Price (Rs.)<input id="glory-price" type="number" min="0"></label><label>Glory target<input id="glory-target" placeholder="150,000+"></label><label>Squad count<input id="glory-squad" type="number" min="0"></label><label>Status<select id="glory-status"><option value="true">Visible</option><option value="false">Hidden</option></select></label><button class="btn" id="save-glory">Save package</button></div><div id="admin-glory" class="admin-list"></div></div>
+    <div class="tab-panel hidden" id="tab-site"><div class="admin-form"><h3>Home page & contact settings</h3><label>Hero heading<input id="site-heading"></label><label>Hero description<textarea id="site-description" rows="2"></textarea></label><label>WhatsApp number 1 (international format)<input id="site-wa1" placeholder="94710961494"></label><label>WhatsApp number 2 (optional)<input id="site-wa2" placeholder="94722124765"></label><label>Footer text<input id="site-footer"></label><button class="btn" id="save-site">Save website settings</button></div></div>
+    <div class="tab-panel hidden" id="tab-orders"><h3>Recent orders</h3><p class="muted">Orders submitted from this website appear here.</p><div id="admin-orders" class="admin-list"></div></div>
+    <p class="success" id="admin-message"></p>
+  </div>
+</div></div>
+<div class="toast" id="toast"></div>
+<script src="/app.js"></script>
+</body></html>
